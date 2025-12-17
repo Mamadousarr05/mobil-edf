@@ -1,0 +1,12 @@
+export const environment = {
+  production: true,
+  serviceWorker: true,
+
+  API_URL: '/api/base',
+  //API_QOS: '/api/qosuniverse/',
+  API_NUR: '/nurb/',
+  API_PROPHET:'/prophet/',
+  API_CHAT: '/xai/',
+  serverURLEDF: "/api/edf/",
+
+};

@@ -1,0 +1,41 @@
+<ion-header *ngIf="!showChatbot">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button class="white-back-button"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>QOS UNIVERSE</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div *ngIf="plaintes?.length > 0">
+    <ion-list>
+      <ion-item *ngFor="let plainte of plaintes" (click)="goToPlainteDetails(plainte.id)">
+        <ion-label>
+          <h2>{{ plainte.titre }}</h2>
+          <p>{{ plainte.description }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <!-- 🔥 Bouton flottant du chatbot (caché si modal ouverte) -->
+ <!-- 🔥 Bouton flottant du chatbot avec hover stylé -->
+<!-- <button (click)="toggleChat()" 
+
+>
+<img  
+  src="src/assets/images/chatSide.png" 
+  class="fixed bottom-6 right-0 w-16 h-16 cursor-pointer shadow-lg transition-all duration-300 transform hover:scale-110 focus:outline-none focus:ring-4 
+  hover:bg-gradient-to-r  hover:to-red-500 hover:shadow-2xl hover:animate-glow z-50"
+  [ngClass]="{'hidden': showChatbot}"
+  alt="">  
+</button> -->
+<!-- 🔥 Bouton flottant moderne (collé à droite) -->
+<!-- 🔥 Bouton flottant stylé avec effet hover slide-out -->
+<!-- 🔥 Bouton chatbot collé au bord droit, slide au hover -->
+
+ 
+
+</ion-content>
+<app-chat [application]="'plaintes'"></app-chat>

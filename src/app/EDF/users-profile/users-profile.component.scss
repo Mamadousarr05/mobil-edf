@@ -1,0 +1,166 @@
+.cover {
+    background-color: #ff9800;
+    height: 140px;
+  }
+  
+  .profile-container {
+    margin-top: -60px;
+    background-color: rgb(251, 249, 249);
+
+  }
+  
+  .profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .qr-code img,
+  .sanction-icon ion-icon {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .profile-image-container {
+    position: relative;
+    display: inline-block;
+    width: 120px;
+    height: 120px;
+  }
+  
+  .profile-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  .sanction-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    transform: translate(25%, -25%);
+    background-color: white;
+    border-radius: 50%;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  
+  .profile-info {
+    text-align: center;
+    margin-top: 10px;
+  }
+  
+  @keyframes fadeInScale {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+//   
+.ratings-summary {
+    margin-top: 10px;
+  }
+  
+  .rating-progress {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  
+  .star-label {
+    width: 50px;
+    font-weight: 500;
+  }
+  
+  .progress-bar-container {
+    flex: 1;
+    background-color: #e0e0e0;
+    height: 10px;
+    margin: 0 10px;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  
+  .progress-bar {
+    height: 100%;
+    background-color: #ff9800; // Vert
+    border-radius: 5px;
+    transition: width 0.5s ease-in-out;
+  }
+  
+  .rating-count {
+    width: 30px;
+    text-align: right;
+  }
+//   clickable qrcode
+.fullscreen-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+  
+  .fullscreen-qrcode {
+    width: 300px;
+    height: 300px;
+    object-fit: contain;
+  }
+  
+  .close-icon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 36px;
+    color: white;
+  }
+//   scss les detaille d'experience
+.truncated {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .see-more-btn {
+    color: #ff9800;
+    font-weight: 500;
+    margin-top: 4px;
+    padding-left: 0;
+  }
+ 
+  .see-more {
+    color: #16a085;
+   
+  }
+  .global-note-button {
+    --border-color: #16a085; /* Vert */
+    --color:  #ff9800; /* Couleur du texte et de l’icône */
+    --border-width: 2px;
+    font-size: 1rem;
+    padding: 6px 14px;
+    --border-radius: 8px;
+  }
+  ion-card.no-shadow {
+    box-shadow: none !important;
+    --box-shadow: none !important;
+    border: 1px solid #e0e0e0; /* optionnel : pour garder une bordure fine */
+  }
+  
+  

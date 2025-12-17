@@ -1,0 +1,9 @@
+services:
+  web:
+    image: mbyos-prod  # Nom personnalisé de l'image
+    build:
+      context: .
+      args:
+        ENVIRONMENT: prod
+    ports:
+      - "80:80"

@@ -1,0 +1,257 @@
+
+<ion-content [fullscreen]="true">
+  <!-- Cover -->
+
+  
+  <div class="cover"></div>
+
+  <!-- Conteneur principal du profil -->
+  <div class="profile-container ion-padding">
+    <!-- Ligne supérieure avec QR Code, Photo Profil et Sanction -->
+    <div class="profile-header">
+      <!-- QR Code cliquable -->
+      <div class="qr-code" *ngIf="qrCodeUrl" (click)="showQrFullscreen = true">
+        <img [src]="qrCodeUrl" alt="QR Code" />
+      </div>
+    
+      <!-- QR Code plein écran -->
+      <div *ngIf="showQrFullscreen" class="fullscreen-overlay" (click)="showQrFullscreen = false">
+        <img [src]="qrCodeUrl" alt="QR Code" class="fullscreen-qrcode" />
+        <ion-icon name="close-circle" class="close-icon"></ion-icon>
+      </div>
+    
+      <!-- Photo de Profil avec icône de sanction -->
+      <div class="profile-image-container" (click)="showQrFullscreenprofil = true">
+        <img
+          [src]="userProfilePictureUrl"
+          [alt]="'Photo de ' + userProfile?.user?.nom"
+          class="profile-image" />
+    
+        <!-- Sanction positionnée sur l’image -->
+        <div class="sanction-icon">
+          <ion-icon
+            [name]="userProfile?.user?.isSanctioned ? 'close-circle' : 'checkmark-circle'"
+            [color]="userProfile?.user?.isSanctioned ? 'danger' : 'success'"
+            size="large">
+          </ion-icon>
+        </div>
+      </div>
+
+      <!-- QR Code plein écran -->
+      <div *ngIf="showQrFullscreenprofil" class="fullscreen-overlay" (click)="showQrFullscreenprofil = false">
+        <img [src]="userProfilePictureUrl" alt="QR Code" class="fullscreen-qrcode" />
+        <ion-icon name="close-circle" class="close-icon"></ion-icon>
+      </div>
+    </div>
+    
+
+    <!-- Nom, Email, Structure -->
+    <div class="profile-info">
+      <h2>{{ userProfile?.user?.prenom }} {{ userProfile?.user?.nom }}</h2>
+      <p class="text-muted">{{ userProfile?.user?.email }}</p>
+      <p class="see-more">Technicien chez <strong>{{ stName }}</strong></p>
+      <p class="see-more"><strong>Note Globale</strong></p>
+      <ion-button
+      size="small"
+      fill="outline"
+      class="global-note-button"
+      (click)="scrollToNotation()">
+      <ion-icon
+      *ngFor="let star of getStars(getNoteMoyenne())"
+      [name]="star"
+      color="warning">
+    </ion-icon>
+    </ion-button>
+    </div>
+
+    
+    <!-- À propos -->
+    <ion-card  class="no-shadow">
+      <ion-card-header>
+        <ion-card-title class="see-more">Expériences</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div [class.truncated]="!showFullText">
+          {{ experienceText }}
+        </div>
+        <ion-button fill="clear" size="small"  class="see-more-btn" (click)="toggleShowText()">
+          {{ showFullText ? 'Voir moins' : 'Voir plus' }}
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+    
+
+    <!-- Historique -->
+    <!-- <ion-card *ngIf="structureList.length > 0">
+      <ion-card-header>
+        <ion-card-title class="see-more">Historique par Prestataire</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list>
+          <ion-item *ngFor="let structure of structureList" (click)="setDisplayedPrestaireHistory(structure)">
+            {{ structure.name }}
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card> -->
+
+    <!-- Sanctions -->
+    <ion-card *ngIf="selectedDetail?.type === 'sanction'" class="no-shadow">
+      <ion-card-header>
+        <ion-card-title class="see-more">Sanctions</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div *ngFor="let sanction of selectedDetail.detail">
+          <ion-item lines="none">
+            <ion-label>
+              <h3>{{ sanction.type }} - {{ sanction.teamHistory.team.name }}</h3>
+              <p><strong>Motif :</strong> {{ sanction.reason }}</p>
+              <p><strong>Début :</strong> {{ sanction.actionDate | date: "dd/MM/yyyy" }}</p>
+              <p><strong>Fin :</strong> {{ sanction.endDate | date: "dd/MM/yyyy" }}</p>
+            </ion-label>
+          </ion-item>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Interventions -->
+    <!-- <ion-card *ngIf="selectedDetail?.type === 'intervention'"> -->
+      <ion-card class="no-shadow">
+      <ion-card-header>
+        <ion-card-title class="see-more">Interventions</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        Liste des interventions...
+      </ion-card-content>
+    </ion-card>
+
+  <!-- Notations -->
+<ion-card  id="notation-section" class="no-shadow">
+  <ion-card-header>
+    <ion-card-title class="see-more">Notes</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <!-- <h3 style="text-align: center;">Note pondere</h3> -->
+   <!-- Répartition des notes -->
+   <div class="ratings-summary mt-3">
+    <div class="rating-progress" *ngFor="let rate of ratingStats">
+      <span class="star-label">{{ rate.star }} ★</span>
+      <div class="progress-bar-container">
+        <div class="progress-bar" [style.width.%]="rate.percentage"></div>
+      </div>
+      <span class="rating-count">{{ rate.count }}</span>
+    </div>
+  </div>
+  
+    <!-- Liste des notations -->
+    <h2 style="text-align: center;">Notes et avis</h2>
+
+ <!-- Bouton pour ouvrir la modale de notation -->
+<ion-button expand="block" style="--background: #ff9800;" (click)="isNotationModalOpen = true">
+  Noter
+</ion-button>
+
+<!-- Modale de notation -->
+<ion-modal [isOpen]="isNotationModalOpen" (didDismiss)="isNotationModalOpen = false">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar style="--background: #ff9800;">
+        <!-- 🔙 Bouton retour -->
+        <ion-buttons slot="start">
+          <ion-button (click)="isNotationModalOpen = false">
+            <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+
+        <ion-title class="see-more">Notation</ion-title>
+
+        <ion-buttons slot="end">
+          <ion-button (click)="isNotationModalOpen = false">
+            <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding">
+      <div class="col-md-12 row">
+        <div class="col-md-4">
+          <mat-label>Note</mat-label>
+          <div class="rating-stars">
+            <ion-icon
+              *ngFor="let star of stars; let i = index"
+              name="{{ i < notation.note ? 'star' : 'star-outline' }}"
+              (click)="setRating(i + 1)"
+              [class.selected]="i < notation.note"
+              color="warning"
+              size="large"
+            ></ion-icon>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="fill" class="w-100">
+            <mat-label>Commentaire</mat-label> <br>
+            <textarea
+              matInput
+              placeholder="Commentaire"
+              [(ngModel)]="notation.commentaire"
+              rows="4"
+              required
+            ></textarea>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-4">
+          <ion-button expand="block" style="--background: #ff9800;" (click)="save()">Enregistrer</ion-button>
+        </div>
+      </div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+
+<ion-button expand="block" style="--background: #ff9800;" (click)="toggleNotations()">
+  {{ showNotations ? 'Masquer' : 'Historique' }}
+</ion-button>
+
+<div *ngIf="showNotations">
+  <div *ngFor="let notation of notations">
+    <ion-item lines="none">
+
+      <ion-label>
+        <p>
+          Note :
+          <ion-icon *ngFor="let star of getStars(notation.note)" [name]="star" color="warning"></ion-icon>
+        </p>
+        <p>
+          <ion-icon name="chatbox-ellipses-outline"></ion-icon>
+          {{ notation.commentaire }}
+        </p>
+        <p>
+          <ion-icon name="calendar-outline" ></ion-icon>
+          {{ notation.actionDate | date : "dd/MM/yyyy HH:mm:ss" }}
+        </p>
+        <p>
+          <ion-icon name="person-outline"></ion-icon>
+          {{ notation.auteurCommentaire }}
+        </p>
+       
+      </ion-label>
+    </ion-item>
+  </div>
+</div>
+
+
+ 
+
+  </ion-card-content>
+</ion-card>
+
+    <!-- <ion-button expand="block" color="warning" (click)="openModalNote()">
+      Noter
+    </ion-button> -->
+  </div>
+</ion-content>
+<!-- modale notation -->
+

@@ -1,0 +1,11 @@
+<div class="qr-scanner-container">
+  <zxing-scanner
+    [start]="true"
+    [formats]="allowedFormats"
+    (scanSuccess)="onCodeResult($event)">
+  </zxing-scanner>
+
+  <div *ngIf="qrResultString" class="qr-result">
+    URL détectée : {{ qrResultString }}
+  </div>
+</div>
